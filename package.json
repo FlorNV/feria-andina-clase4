@@ -5,9 +5,9 @@
   "description": "API de Feria Andina: marketplace de cooperativas de la Quebrada y la Puna (código base de la clase 4).",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/servidor.ts",
-    "lint": "tsc --noEmit",
-    "test": "vitest run"
+    "dev": "node node_modules/tsx/dist/cli.mjs watch src/servidor.ts",
+    "lint": "node node_modules/typescript/bin/tsc --noEmit",
+    "test": "node node_modules/vitest/vitest.mjs run"
   },
   "dependencies": {
     "express": "^4.21.2"
