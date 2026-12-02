@@ -1,0 +1,82 @@
+openapi: 3.1.0
+info:
+  title: Feria Andina API
+  version: 1.0.0
+  description: API de productos de las cooperativas.
+servers:
+  - url: http://localhost:3000
+paths:
+  /productos:
+    get:
+      summary: Lista productos de una cooperativa
+      parameters:
+        - name: coop
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        - name: pagina
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        '200':
+          description: Página de productos, hasta 20 elementos.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+        '400':
+          description: Parámetros inválidos.
+        '404':
+          description: Cooperativa inexistente.
+    delete:
+      summary: Borra un producto
+      security:
+        - AdminToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        - name: x-token-admin
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Producto borrado.
+        '400':
+          description: Id inválido.
+        '401':
+          description: Falta autorización.
+        '404':
+          description: Producto inexistente.
+components:
+  securitySchemes:
+    AdminToken:
+      type: apiKey
+      in: header
+      name: x-token-admin
+  schemas:
+    Producto:
+      type: object
+      required: [id, cooperativaId, nombre, precio]
+      properties:
+        id:
+          type: integer
+        cooperativaId:
+          type: integer
+        nombre:
+          type: string
+        precio:
+          type: number

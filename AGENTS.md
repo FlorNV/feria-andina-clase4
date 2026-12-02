@@ -15,3 +15,6 @@
 - Las consultas a la base, siempre parametrizadas.
 - No sumar dependencias nuevas sin acordarlo con el equipo.
 - Todo cambio va con sus tests, y los tests prueban la regla de negocio, no solo que «responde 200».
+- Mantener README, OpenAPI y CHANGELOG alineados con el código real.
+- Usar Conventional Commits y describir en cada PR qué cambia, por qué, cómo probarlo y sus riesgos.
+- El CI debe ejecutar lint, tests y build antes de aceptar un cambio.

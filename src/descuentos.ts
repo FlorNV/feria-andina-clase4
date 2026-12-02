@@ -1,7 +1,8 @@
 /**
  * Calcula el descuento mayorista de un pedido.
- *
- * La regla de negocio aplica un 10 % desde las 10 unidades inclusive.
+ * @param cantidad - Unidades del pedido. Debe ser un entero positivo.
+ * @returns 0.1 desde 10 unidades inclusive; 0 en otro caso.
+ * @throws {RangeError} Si la cantidad no es un entero positivo.
  */
 export function calcularDescuento(cantidad: number): number {
   if (!Number.isInteger(cantidad) || cantidad <= 0) {
